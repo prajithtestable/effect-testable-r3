@@ -1,10 +1,11 @@
 {
-  "$schema": "https://json.schemastore.org/tsconfig",
-  "include": [],
-  "references": [
-    { "path": "tsconfig.packages.json" },
-    { "path": "tsconfig.tests.json" },
-    { "path": "tsconfig.tests-ui.json" },
-    { "path": "tsconfig.examples.json" }
-  ]
+  "//": "wb-bench patch (Medium finding 34 + image TypeScript 5.7.3). Effect root tsconfig.json is solution-style (include [], references only; original kept as tsconfig.solution.json) and its base uses erasableSyntaxOnly (TypeScript 5.8+; Effect builds with TypeScript 7.0.2). This file is one program over every package src with Effect base options minus those 5.7.3 cannot read; noEmit replaces composite/incremental/declaration maps.",
+  "include": ["packages/**/src/**/*.ts", "packages/**/src/**/*.tsx"],
+  "exclude": ["**/node_modules/**", "**/dist/**", "packages/platform/deno/**"],
+  "compilerOptions": {
+    "noEmit": true, "target": "ES2022", "module": "NodeNext", "moduleDetection": "force", "verbatimModuleSyntax": true,
+    "allowJs": false, "allowImportingTsExtensions": true, "strict": true, "exactOptionalPropertyTypes": true,
+    "noUnusedLocals": true, "noUnusedParameters": true, "noImplicitOverride": true, "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true, "noErrorTruncation": true, "types": ["node"], "jsx": "react-jsx"
+  }
 }

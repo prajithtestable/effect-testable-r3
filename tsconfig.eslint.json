@@ -1,0 +1,34 @@
+{
+  "//": "wb-bench: ESLint program = every .ts/.tsx in the repo (tests, typetests, examples, ai-docs, benchmarks, scripts), same options as tsconfig.json (the tsc patch). With the src-only program, typed ESLint could not parse 1,960 of 3,442 files (run 20261218-001706). Deno package included (ESLint only needs it in the program; tsc excludes it).",
+  "include": [
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "exclude": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**"
+  ],
+  "compilerOptions": {
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
+    "allowJs": false,
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "noErrorTruncation": true,
+    "types": [
+      "node"
+    ],
+    "jsx": "react-jsx"
+  }
+}
