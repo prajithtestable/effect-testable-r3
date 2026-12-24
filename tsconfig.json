@@ -1,10 +1,14 @@
 {
-  "$schema": "https://json.schemastore.org/tsconfig",
-  "include": [],
-  "references": [
-    { "path": "tsconfig.packages.json" },
-    { "path": "tsconfig.tests.json" },
-    { "path": "tsconfig.tests-ui.json" },
-    { "path": "tsconfig.examples.json" }
-  ]
+  "extends": "./tsconfig.base.json",
+  "include": ["packages/**/src/**/*.ts", "packages/**/src/**/*.tsx"],
+  "exclude": ["**/node_modules/**", "**/dist/**", "packages/platform/deno/**"],
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "composite": false,
+    "incremental": false,
+    "declarationMap": false,
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  }
 }
